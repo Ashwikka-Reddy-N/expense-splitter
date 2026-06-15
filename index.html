@@ -209,6 +209,7 @@
 
     renderPeople();
     renderPaidBySelect();
+    calculateSplit(); 
   }
 
   function removePerson(name) {
@@ -217,6 +218,7 @@
     renderPeople();
     renderPaidBySelect();
     renderExpenses();
+    calculateSplit();
   }
 
   function renderPeople() {
@@ -271,11 +273,13 @@ let expenses = [];
     amountInput.value = '';
 
     renderExpenses();
+    calculateSplit();
   }
 
   function removeExpense(index) {
     expenses.splice(index, 1);
     renderExpenses();
+    calculateSplit();
   }
 
   function renderExpenses() {
