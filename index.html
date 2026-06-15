@@ -213,8 +213,10 @@
 
   function removePerson(name) {
     people = people.filter(p => p !== name);
+    expenses = expenses.filter(e => e.paidBy !== name);
     renderPeople();
     renderPaidBySelect();
+    renderExpenses();
   }
 
   function renderPeople() {
@@ -245,6 +247,56 @@
       option.value = name;
       option.textContent = name;
       select.appendChild(option);
+    });
+  }
+let expenses = [];
+
+  function addExpense() {
+    const descInput = document.getElementById('expenseDesc');
+    const amountInput = document.getElementById('expenseAmount');
+    const paidBySelect = document.getElementById('expensePaidBy');
+
+    const desc = descInput.value.trim();
+    const amount = parseFloat(amountInput.value);
+    const paidBy = paidBySelect.value;
+
+    if (desc === '' || isNaN(amount) || amount <= 0 || !paidBy) {
+      alert('Please fill in a description, a valid amount, and who paid.');
+      return;
+    }
+
+    expenses.push({ desc, amount, paidBy });
+
+    descInput.value = '';
+    amountInput.value = '';
+
+    renderExpenses();
+  }
+
+  function removeExpense(index) {
+    expenses.splice(index, 1);
+    renderExpenses();
+  }
+
+  function renderExpenses() {
+    const list = document.getElementById('expenseList');
+    const emptyMsg = document.getElementById('expenseEmpty');
+
+    list.innerHTML = '';
+
+    if (expenses.length === 0) {
+      list.appendChild(emptyMsg);
+      return;
+    }
+
+    expenses.forEach((exp, index) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${exp.desc} (paid by ${exp.paidBy})</span>
+        <span>
+          <span class="amount">Rs. ${exp.amount.toFixed(2)}</span>
+          <button class="remove-btn" onclick="removeExpense(${index})">x</button>
+        </span>`;
+      list.appendChild(li);
     });
   }
 </script>
