@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Splitwise Clone - Expense Splitter</title>
+</head>
+<body>
+
+<div class="app">
+  <h1>Expense Splitter</h1>
+  <p class="subtitle">Add people, log expenses, and split the bill fairly.</p>
+
+  <div class="section">
+    <h2>1. People</h2>
+    <div class="row">
+      <input type="text" id="personName" placeholder="Enter a name (e.g. Riya)">
+      <button onclick="addPerson()">Add</button>
+    </div>
+    <ul class="list" id="peopleList">
+      <li class="empty" id="peopleEmpty">No people added yet.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>2. Expenses</h2>
+    <div class="row">
+      <input type="text" id="expenseDesc" placeholder="What was it for? (e.g. Pizza)">
+    </div>
+    <div class="row">
+      <input type="number" id="expenseAmount" placeholder="Amount (Rs.)">
+      <select id="expensePaidBy"></select>
+      <button onclick="addExpense()">Add</button>
+    </div>
+    <ul class="list" id="expenseList">
+      <li class="empty" id="expenseEmpty">No expenses added yet.</li>
+    </ul>
+  </div>
+
+  <div class="section results">
+    <h2>Summary</h2>
+    <div class="total" id="totalAmount">Rs. 0</div>
+    <div class="per-person" id="perPersonBreakdown">Add people and expenses to see the split.</div>
+  </div>
+</div>
+
+</body>
+</html>
