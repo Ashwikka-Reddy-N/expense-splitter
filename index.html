@@ -4,6 +4,157 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Splitwise Clone - Expense Splitter</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  body {
+    background: #f0f4f3;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .app {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 28px;
+  }
+
+  h1 {
+    font-size: 22px;
+    color: #1f3a3a;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    color: #6b8585;
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .section {
+    margin-bottom: 24px;
+  }
+
+  .section h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #2f6f5e;
+    margin-bottom: 10px;
+  }
+
+  .row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  input, select {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #d6e2e0;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  input:focus, select:focus {
+    border-color: #2f6f5e;
+  }
+
+  button {
+    background: #2f6f5e;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  button:hover {
+    background: #245349;
+  }
+
+  .list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .list li {
+    background: #f7faf9;
+    border: 1px solid #e3ece9;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .list li span.amount {
+    font-weight: 600;
+    color: #1f3a3a;
+  }
+
+  .remove-btn {
+    background: none;
+    color: #c0564a;
+    font-size: 13px;
+    padding: 2px 8px;
+  }
+
+  .remove-btn:hover {
+    background: #fbeceb;
+  }
+
+  .empty {
+    color: #9aaeac;
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  .results {
+    background: #f0f8f5;
+    border-radius: 8px;
+    padding: 16px;
+    border: 1px solid #d6ecdf;
+  }
+
+  .results h2 {
+    color: #2f6f5e;
+  }
+
+  .results .total {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1f3a3a;
+    margin-bottom: 10px;
+  }
+
+  .results .per-person {
+    font-size: 14px;
+    color: #44605c;
+    line-height: 1.6;
+  }
+
+  .results .per-person strong {
+    color: #1f3a3a;
+  }
+</style>
 </head>
 <body>
 
