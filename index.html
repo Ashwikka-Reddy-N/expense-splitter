@@ -288,6 +288,42 @@ let expenses = [];
       list.appendChild(emptyMsg);
       return;
     }
+    function calculateSplit() {
+    const totalEl = document.getElementById('totalAmount');
+    const breakdownEl = document.getElementById('perPersonBreakdown');
+
+    if (people.length === 0 || expenses.length === 0) {
+      totalEl.textContent = 'Rs. 0';
+      breakdownEl.textContent = 'Add people and expenses to see the split.';
+      return;
+    }
+
+    const total = expenses.reduce((sum, exp) => sum + exp.amount, 0);
+    totalEl.textContent = `Rs. ${total.toFixed(2)}`;
+
+    const fairShare = total / people.length;
+
+    const paidByPerson = {};
+    people.forEach(name => paidByPerson[name] = 0);
+    expenses.forEach(exp => {
+      paidByPerson[exp.paidBy] += exp.amount;
+    });
+
+    let html = '';
+    people.forEach(name => {
+      const balance = paidByPerson[name] - fairShare;
+
+      if (balance > 0.01) {
+        html += `<div><strong>${name}</strong> should receive Rs. ${balance.toFixed(2)}</div>`;
+      } else if (balance < -0.01) {
+        html += `<div><strong>${name}</strong> owes Rs. ${Math.abs(balance).toFixed(2)}</div>`;
+      } else {
+        html += `<div><strong>${name}</strong> is settled up</div>`;
+      }
+    });
+
+    breakdownEl.innerHTML = html;
+  }
 
     expenses.forEach((exp, index) => {
       const li = document.createElement('li');
