@@ -194,6 +194,59 @@
     <div class="per-person" id="perPersonBreakdown">Add people and expenses to see the split.</div>
   </div>
 </div>
+<script>
+  let people = [];
 
+  function addPerson() {
+    const input = document.getElementById('personName');
+    const name = input.value.trim();
+
+    if (name === '') return;
+    if (people.includes(name)) return;
+
+    people.push(name);
+    input.value = '';
+
+    renderPeople();
+    renderPaidBySelect();
+  }
+
+  function removePerson(name) {
+    people = people.filter(p => p !== name);
+    renderPeople();
+    renderPaidBySelect();
+  }
+
+  function renderPeople() {
+    const list = document.getElementById('peopleList');
+    const emptyMsg = document.getElementById('peopleEmpty');
+
+    list.innerHTML = '';
+
+    if (people.length === 0) {
+      list.appendChild(emptyMsg);
+      return;
+    }
+
+    people.forEach(name => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${name}</span>
+        <button class="remove-btn" onclick="removePerson('${name}')">Remove</button>`;
+      list.appendChild(li);
+    });
+  }
+
+  function renderPaidBySelect() {
+    const select = document.getElementById('expensePaidBy');
+    select.innerHTML = '<option value="">Paid by...</option>';
+
+    people.forEach(name => {
+      const option = document.createElement('option');
+      option.value = name;
+      option.textContent = name;
+      select.appendChild(option);
+    });
+  }
+</script>
 </body>
 </html>
